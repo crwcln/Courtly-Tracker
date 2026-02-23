@@ -58,12 +58,20 @@ function updateScore(team) {
 }
 
 function finishMatch() {
-    const scoreH = document.getElementById('home-score').innerText;
-    const scoreA = document.getElementById('away-score').innerText;
+    const matchData = {
+        date: new Date().toLocaleDateString(),
+        homeScore: document.getElementById('home-score').innerText,
+        awayScore: document.getElementById('away-score').innerText,
+        duration: document.getElementById('match-timer').innerText
+    };
+
+    // Pull existing matches from storage or start new array
+    const history = JSON.parse(localStorage.getItem('matchHistory')) || [];
+    history.push(matchData);
     
-    if(confirm(`Finish match with score ${scoreH}-${scoreA}?`)) {
-        // Here you would normally push to a JSON file or LocalStorage
-        alert("Match Saved!");
-        location.reload(); // Resets everything
-    }
+    // Save back to storage
+    localStorage.setItem('matchHistory', JSON.stringify(history));
+    
+    alert("Match saved to your device!");
+    location.reload(); // Returns to dashboard
 }
