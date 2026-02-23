@@ -1,0 +1,86 @@
+/* SF Pro via System Fonts */
+:root {
+    --bg: #0A0A0B;
+    --card: #1C1C1E;
+    --accent: #DFFF4F; /* Neon Pickleball Lime */
+    --text: #FFFFFF;
+    --gray: #8E8E93;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    padding: 40px 20px;
+    border-right: 1px solid #2C2C2E;
+}
+
+.logo { font-size: 28px; font-weight: 800; color: var(--accent); margin-bottom: 50px; }
+.nav-links a { color: var(--gray); text-decoration: none; display: block; padding: 15px 0; font-size: 18px; }
+.nav-links a.active { color: var(--text); font-weight: 600; }
+
+/* Loading Screen Animation */
+.loader-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.6s ease;
+}
+
+.loading-number {
+    position: absolute;
+    bottom: 50px;
+    font-size: 80px;
+    font-weight: 900;
+    opacity: 0.1;
+}
+
+/* Full Screen Match Overlay */
+.match-overlay {
+    position: fixed;
+    top: 100%; /* Hidden off-screen */
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--bg);
+    z-index: 1000;
+    transition: transform 0.4s cubic-bezier(0.1, 0.7, 0.1, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.match-overlay.active {
+    transform: translateY(-100%);
+}
+
+.scoreboard-container {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.score-val { font-size: 120px; font-weight: 900; color: var(--accent); }
+
+/* Mobile Support */
+@media (max-width: 768px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; border-bottom: 1px solid #2C2C2E; }
+}

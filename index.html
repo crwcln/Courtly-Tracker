@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Courtly | Pickleball Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+    <div id="loader" class="loader-overlay">
+        <div class="pickleball-graphic">
+            <div class="ball"></div>
+        </div>
+        <div id="loading-phrase" class="phrase">Dinking in progress...</div>
+        <div id="load-num" class="loading-number">0</div>
+    </div>
+
+    <nav class="sidebar">
+        <div class="logo">Courtly</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Dashboard</a>
+            <a href="matches.html">Matches</a>
+            <a href="tournaments.html">Tournaments</a>
+            <a href="settings.html">Settings</a>
+        </div>
+        <button class="start-match-btn" onclick="openMatchPanel()">+ Start Match</button>
+    </nav>
+
+    <main class="content">
+        <header>
+            <h1>Dashboard</h1>
+            <div class="profile-mini" onclick="location.href='profile.html'">
+                <img src="https://via.placeholder.com/40" alt="Profile" id="user-avatar">
+            </div>
+        </header>
+
+        <section class="stats-row">
+            <div class="stat-card"><h3>Win Rate</h3><p>68%</p></div>
+            <div class="stat-card"><h3>Total Matches</h3><p>42</p></div>
+        </section>
+    </main>
+
+    <div id="match-panel" class="match-overlay">
+        <div class="match-header">
+            <div id="match-timer">00:00</div>
+            <button class="close-btn" onclick="closeMatchPanel()">✕</button>
+        </div>
+        
+        <div class="scoreboard-container">
+            <div class="score-card" onclick="updateScore('home')">
+                <span>HOME</span>
+                <div id="home-score" class="score-val">0</div>
+            </div>
+            <div class="vs-divider">VS</div>
+            <div class="score-card" onclick="updateScore('away')">
+                <span>AWAY</span>
+                <div id="away-score" class="score-val">0</div>
+            </div>
+        </div>
+
+        <div class="match-actions">
+            <button class="finish-btn" onclick="finishMatch()">Finish Match</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
